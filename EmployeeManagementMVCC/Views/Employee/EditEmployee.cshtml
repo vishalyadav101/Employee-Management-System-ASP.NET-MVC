@@ -1,0 +1,50 @@
+﻿@*@model EmployeeManagementMVCC.Models.Employees
+
+    <h2>Edit Employee</h2>
+
+    <form method="post">
+
+        <input type="hidden" name="EmployeeID" value="@Model.EmployeeID" />
+
+        <input type="text" name="Name" value="@Model.Name" />
+
+        <br /><br />
+
+        <input type="email" name="Email" value="@Model.Email" />
+
+        <br /><br />
+
+        <input type="text" name="Department" value="@Model.Department" />
+
+        <br /><br />
+
+        <input type="number" name="Salary" value="@Model.Salary" />
+
+        <br /><br />
+
+        <button type="submit">Update</button>
+
+    </form>*@
+<link href="~/Content/Style.css" rel="stylesheet" />
+
+<div class="form-container">
+
+    <h2>Edit Employee</h2>
+
+    <form method="post">
+
+        <input type="hidden" name="EmployeeID" value="@Model.EmployeeID" />
+
+        <input type="text" name="Name" value="@Model.Name" placeholder="Enter Name" required />
+
+        <input type="email" name="Email" value="@Model.Email" placeholder="Enter Email" required />
+
+        <input type="text" name="Department" value="@Model.Department" placeholder="Enter Department" required />
+
+        <input type="number" name="Salary" value="@Model.Salary" placeholder="Enter Salary" required />
+
+        <button type="submit" class="update-btn">Update Employee</button>
+
+    </form>
+
+</div>

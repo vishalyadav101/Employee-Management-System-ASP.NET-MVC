@@ -1,0 +1,32 @@
+﻿@*@model EmployeeManagementMVCC.Models.Employees
+
+    <h2>My Profile</h2>
+
+    <img src="~/Images/@Model.Photo" width="100" height="100" />
+
+    <p>Name: @Model.Name</p>
+    <p>Email: @Model.Email</p>
+    <p>Department: @Model.Department</p>
+    <p>Salary: @Model.Salary</p>*@
+@model EmployeeManagementMVCC.Models.Employees
+
+<h2>My Profile</h2>
+
+@if (!string.IsNullOrEmpty(Model.Photo))
+{
+    <img src="~/Images/@Model.Photo" width="100" height="100" />
+}
+else
+{
+    <p>No Image</p>
+}
+
+@*<p>Name: @Model.Name ?? "Not Available"</p>
+    <p>Email: @Model.Email ?? "Not Available"</p>
+    <p>Department: @Model.Department ?? "Not Available"</p>
+    <p>Salary: @Model.Salary</p>*@
+<p>Name: @(Model.Name ?? "Not Available")</p>
+<p>Email: @(Model.Email ?? "Not Available")</p>
+<p>Department: @(Model.Department ?? "Not Available")</p>
+
+<a href="/Account/Logout" style="color:red;">Logout</a>

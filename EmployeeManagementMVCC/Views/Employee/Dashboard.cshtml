@@ -1,0 +1,106 @@
+﻿@*<h2>Admin Dashboard</h2>*@
+
+@*<h3>Welcome @ViewBag.Username 👋</h3>*@
+
+@*<div style="display:flex;gap:20px">*@
+
+@*<div style="border:1px solid black;padding:20px;width:200px">
+    <h3>Total Employees</h3>*@
+@*<h1>@ViewBag.TotalEmployees</h1>
+    </div>*@
+
+@*<div style="border:1px solid black;padding:20px;width:200px">
+            <h3>Total Departments</h3>
+            <h1>@ViewBag.TotalDepartments</h1>
+        </div>
+
+    </div>
+
+    <br />
+
+    <a href="/Employee/AddEmployee">Add Employee</a>
+
+    <br />
+    <br />
+
+    <a href="/Employee/EmployeeList">View Employees</a>
+
+    <br />
+    <br />*@
+
+<!-- 🔥 NEW PART START -->
+@*<h3>Recent Employees</h3>
+
+    <table border="1" cellpadding="10">
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Department</th>
+        </tr>
+
+        @foreach (var item in ViewBag.RecentEmployees)
+        {
+            <tr>
+                <td>@item.EmployeeID</td>
+                <td>@item.Name</td>
+                <td>@item.Department</td>
+            </tr>
+        }
+    </table>*@
+<!-- 🔥 NEW PART END -->
+<link href="~/Content/Style.css" rel="stylesheet" />
+
+<div class="dashboard-container">
+
+    <div class="dashboard-header">
+        <h2>Admin Dashboard</h2>
+        <h3>Welcome @ViewBag.Username 👋</h3>
+    </div>
+
+    <!-- Cards -->
+    <div class="card-container">
+
+        <div class="card">
+            <h3>Total Employees</h3>
+            <h1>@ViewBag.TotalEmployees</h1>
+        </div>
+
+        <div class="card">
+            <h3>Total Departments</h3>
+            <h1>@ViewBag.TotalDepartments</h1>
+        </div>
+
+    </div>
+
+    <!-- Links -->
+    <div class="dashboard-links">
+        <a href="/Employee/AddEmployee">Add Employee</a>
+        <a href="/Employee/EmployeeList">View Employees</a>
+    </div>
+
+    <!-- Recent Employees -->
+    <div class="table-container">
+
+        <h3>Recent Employees</h3>
+
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Department</th>
+            </tr>
+
+            @foreach (var item in ViewBag.RecentEmployees)
+            {
+                <tr>
+                    <td>@item.EmployeeID</td>
+                    <td>@item.Name</td>
+                    <td>@item.Department</td>
+                </tr>
+            }
+
+        </table>
+
+    </div>
+
+</div>

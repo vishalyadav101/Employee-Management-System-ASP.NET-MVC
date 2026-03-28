@@ -1,0 +1,52 @@
+﻿@*@model EmployeeManagementMVCC.Models.Employees
+
+    <h2>Employee Profile</h2>
+
+    <div style="border:1px solid black;padding:20px;width:300px">
+
+        <img src="~/Images/@Model.Photo" width="100" height="100" style="border-radius:50%" />
+
+        <p><b>ID:</b> @Model.EmployeeID</p>
+        <p><b>Name:</b> @Model.Name</p>
+        <p><b>Email:</b> @Model.Email</p>
+        <p><b>Department:</b> @Model.Department</p>
+        <p><b>Salary:</b> @Model.Salary</p>
+
+    </div>
+
+    <br />
+
+    <a href="/Employee/EmployeeList">Back to List</a>*@
+<link href="~/Content/Style.css" rel="stylesheet" />
+
+<div class="profile-container">
+
+    <h2 style="text-align:center;">Employee Profile</h2>
+
+    <div class="profile-card">
+
+        @if (!string.IsNullOrEmpty(Model.Photo))
+        {
+            <img src="~/Images/@Model.Photo" />
+        }
+        else
+        {
+            <img src="~/Images/default.png" />
+        }
+
+        <h3>@Model.Name</h3>
+
+        <div class="profile-info">
+            <p><b>ID:</b> @Model.EmployeeID</p>
+            <p><b>Email:</b> @Model.Email</p>
+            <p><b>Department:</b> @Model.Department</p>
+            <p><b>Salary:</b> @Model.Salary</p>
+        </div>
+
+    </div>
+
+    <div style="text-align:center;">
+        <a href="/Employee/EmployeeList" class="back-btn">⬅ Back to List</a>
+    </div>
+
+</div>
